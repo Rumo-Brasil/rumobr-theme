@@ -2,11 +2,12 @@
 
 namespace Nunes\RumobrTheme\Commands;
 
-use Illuminate\Console\Command; 
+use Illuminate\Console\Command;
 
 class PublishRumobrThemeCommand extends Command
 {
     protected $signature = 'rumobr-theme:publish {--force : Sobrescrever arquivos existentes}';
+
     protected $description = 'Publica os componentes Vue e CSS do tema Rumobr';
 
     public function handle()
