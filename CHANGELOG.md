@@ -24,7 +24,7 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 ### Removed
 - Token `terciary` e fonte Instrument Sans (substituídos pelo novo padrão)
 
-## [1.1.0] - 2026-02-20
+## [1.1.0] - 20/02/2026
 
 ### Added
 - Suporte para Laravel 12.0
@@ -36,7 +36,7 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 ### Fixed
 - Corrigido comportamento da flag `--force` no comando de publicação para passar corretamente a opção aos comandos `vendor:publish`
 
-## [1.0.0] - 2026-02-19
+## [1.0.0] - 19/02/2026
 
 ### Added
 - Lançamento inicial do pacote `nunes/rumobr-theme`

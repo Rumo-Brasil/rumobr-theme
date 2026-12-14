@@ -19,7 +19,6 @@ import UserMenuContent from '@/components/UserMenuContent.vue';
 const page = usePage();
 const authUser = computed(() => page.props.auth.user);
 const { isMobile, state } = useSidebar();
-
 </script>
 
 <template>

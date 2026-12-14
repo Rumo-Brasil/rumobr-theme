@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { AlertTriangle } from 'lucide-vue-next';
-import { Button } from '@/components/ui/button';
 import Modal from '@/components/Modal.vue';
+import { Button } from '@/components/ui/button';
 
 const modalOpen = ref(false);
+const modalPadraoOpen = ref(false);
 </script>
 
 <template>
@@ -15,17 +15,25 @@ const modalOpen = ref(false);
         <div
             class="flex flex-col gap-3 rounded-lg border-2 border-dashed border-(--etiqueta-azul-texto) p-3"
         >
-            <Button @click="modalOpen = true"> Abrir Modal </Button>
+            <Button @click="modalOpen = true"> Abrir confirmação </Button>
+            <Button variant="outline" @click="modalPadraoOpen = true">
+                Abrir modal padrão
+            </Button>
         </div>
 
         <!-- Modal no padrão da imagem -->
-        <Modal v-model:open="modalOpen" title="Atenção!">
+        <Modal
+            v-model:open="modalOpen"
+            title="Atenção!"
+            variante="confirmacao"
+            alinhamentoRodape="centro"
+        >
             <template #icon>
                 <div
-                    class="flex items-center justify-center w-16 h-16 rounded-full bg-marca"
+                    class="flex h-16 w-16 items-center justify-center rounded-full bg-marca"
                 >
                     <svg
-                        class="w-10 h-10"
+                        class="h-10 w-10"
                         viewBox="0 0 24 24"
                         fill="none"
                         xmlns="http://www.w3.org/2000/svg"
@@ -45,7 +53,7 @@ const modalOpen = ref(false);
                     </svg>
                 </div>
             </template>
-            <div class="flex flex-col gap-2 text-center py-2">
+            <div class="flex flex-col gap-2 py-2 text-center">
                 <p class="text-muted-foreground">
                     Ao excluir este registro, a ação será permanente.
                 </p>
@@ -56,6 +64,20 @@ const modalOpen = ref(false);
                     Cancelar
                 </Button>
                 <Button @click="modalOpen = false"> Confirmar </Button>
+            </template>
+        </Modal>
+
+        <!-- Modal padrão: título à esquerda, rodapé à direita -->
+        <Modal
+            v-model:open="modalPadraoOpen"
+            title="Editar registro"
+            subtitle="Altere os dados e salve."
+        >
+            <template #footer>
+                <Button variant="outline" @click="modalPadraoOpen = false">
+                    Cancelar
+                </Button>
+                <Button @click="modalPadraoOpen = false"> Salvar </Button>
             </template>
         </Modal>
     </div>

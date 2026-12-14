@@ -38,7 +38,7 @@ class PublishRumobrThemeCommand extends Command
             '--force' => $force,
         ]);
 
-        $this->info('✓ Componentes Vue e CSS publicados com sucesso!');
+        $this->info('Componentes Vue e CSS publicados com sucesso!');
         $this->line('');
         $this->info('Arquivos publicados em:');
         $this->line('  - resources/js/components/');

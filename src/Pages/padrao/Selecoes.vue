@@ -19,9 +19,7 @@ const aba = ref('todos');
     >
         <h1 class="text-3xl font-bold">Seleções e abas</h1>
 
-        <section
-            class="flex flex-col gap-3 rounded-lg border-2 border-dashed border-(--etiqueta-azul-texto) p-3"
-        >
+        <section class="flex flex-col gap-3 rounded-lg p-3">
             <h2 class="text-lg font-semibold">Select</h2>
             <Select v-model="cidade">
                 <SelectTrigger class="w-64">
@@ -35,9 +33,7 @@ const aba = ref('todos');
             </Select>
         </section>
 
-        <section
-            class="flex flex-col gap-3 rounded-lg border-2 border-dashed border-(--etiqueta-azul-texto) p-3"
-        >
+        <section class="flex flex-col gap-3 rounded-lg p-3">
             <h2 class="text-lg font-semibold">Abas</h2>
             <Tabs v-model="aba">
                 <TabsList>

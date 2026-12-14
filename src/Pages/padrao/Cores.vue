@@ -329,7 +329,9 @@ onMounted(() =>
 </script>
 
 <template>
-    <div class="flex min-w-60 flex-col gap-8 rounded-card bg-card p-6 shadow-card">
+    <div
+        class="flex min-w-60 flex-col gap-8 rounded-card bg-card p-6 shadow-card"
+    >
         <h1 class="text-3xl font-bold">Cores</h1>
         <section v-for="grupo in grupos" :key="grupo.titulo">
             <h2 class="mb-1 text-xl font-semibold">{{ grupo.titulo }}</h2>

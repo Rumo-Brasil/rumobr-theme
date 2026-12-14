@@ -4,7 +4,7 @@
 
 Componentes Vue 3 e CSS para projetos Laravel - Tema Rumo BR. Uma biblioteca completa de componentes UI baseados em shadcn/ui, prontos para uso em aplicações Laravel com Vue 3.
 
-## 📋 Requisitos
+## Requisitos
 
 - PHP 8.1 ou superior
 - Laravel 10.0 ou superior (suporta Laravel 11, 12 e 13)
@@ -13,7 +13,7 @@ Componentes Vue 3 e CSS para projetos Laravel - Tema Rumo BR. Uma biblioteca com
 - Tailwind CSS 4.3 ou superior
 - Node.js e NPM (para build dos assets)
 
-## 🚀 Instalação
+## Instalação
 
 ### 1. Instalar via Composer
 
@@ -42,7 +42,7 @@ php artisan rumobr-theme:publish --force
 ### 3. Instalar dependências npm
 
 ```bash
-npm install @inertiajs/vue3@^3.11 @fontsource-variable/geist @fontsource-variable/geist-mono tw-animate-css reka-ui lucide-vue-next class-variance-authority clsx tailwind-merge vue-input-otp v-calendar @vueuse/core
+npm install @inertiajs/vue3@^3.11 @inertiajs/core @fontsource-variable/geist @fontsource-variable/geist-mono tw-animate-css reka-ui lucide-vue-next class-variance-authority clsx tailwind-merge vue-input-otp v-calendar @vueuse/core
 ```
 
 O app consumidor também precisa ter `@/lib/utils` (`cn`, `toUrl`), `@/types` (`User`, `NavItem` com `children` opcional, `BreadcrumbItem`, `AppShellVariant`), os composables `useCurrentUrl` (com `isCurrentUrl` e `isCurrentOrParentUrl`), `useInitials`, `useAppearance` e `useTwoFactorAuth`, e as rotas Wayfinder usadas por `UserMenuContent`, `DeleteUser` e `TwoFactorSetupModal`.
@@ -59,7 +59,7 @@ ou em modo de desenvolvimento:
 npm run dev
 ```
 
-## 📦 Componentes Disponíveis
+## Componentes Disponíveis
 
 ### Componentes UI Base
 
@@ -124,7 +124,7 @@ O pacote inclui uma biblioteca completa de componentes UI baseados em shadcn/ui:
 - **AppearanceTabs** - Tabs de aparência (tema claro/escuro)
 - **PlaceholderPattern** - Padrões de placeholder
 
-## 💻 Uso
+## Uso
 
 ### Importar Componentes
 
@@ -245,7 +245,7 @@ const breadcrumbs = [
 </script>
 ```
 
-## 📁 Estrutura de Arquivos Publicados
+## Estrutura de Arquivos Publicados
 
 Após executar `php artisan rumobr-theme:publish`, os seguintes arquivos serão criados:
 
@@ -258,18 +258,22 @@ resources/
 │   │   ├── AppHeader.vue
 │   │   ├── AppSidebar.vue
 │   │   └── ...              # Outros componentes
-│   └── pages/
-│       └── padrao/          # Páginas de exemplo
-│           ├── AlertasToast.vue
-│           ├── Botoes.vue
-│           ├── Cores.vue
-│           ├── Inputs.vue
-│           └── Modal.vue
+│   ├── pages/
+│   │   └── padrao/          # Páginas de exemplo
+│   │       ├── AlertasToast.vue
+│   │       ├── Botoes.vue
+│   │       ├── Cores.vue
+│   │       ├── Inputs.vue
+│   │       ├── Modal.vue
+│   │       ├── Selecoes.vue
+│   │       └── Tabelas.vue
+│   └── Utils/
+│       └── Numero.ts
 └── css/
     └── app.css              # Estilos CSS
 ```
 
-## 🎨 Páginas de Exemplo
+## Páginas de Exemplo
 
 O pacote inclui páginas de exemplo que demonstram o uso dos componentes:
 
@@ -278,12 +282,14 @@ O pacote inclui páginas de exemplo que demonstram o uso dos componentes:
 - **Cores.vue** - Paleta de cores do tema
 - **Inputs.vue** - Exemplos de campos de formulário
 - **Modal.vue** - Exemplos de modais e diálogos
+- **Selecoes.vue** - Exemplos de Select e Tabs
+- **Tabelas.vue** - Exemplos de Table, Badge e estado vazio
 
-## 🔧 Configuração
+## Configuração
 
 O Service Provider é registrado automaticamente pelo Laravel. Não é necessária configuração adicional.
 
-## 📝 Comandos Disponíveis
+## Comandos Disponíveis
 
 ### Publicar Assets
 
@@ -301,7 +307,7 @@ php artisan rumobr-theme:publish --force
 
 Sobrescreve arquivos existentes.
 
-## 🧪 Testes
+## Testes
 
 ```bash
 composer test
@@ -313,27 +319,27 @@ ou
 phpunit
 ```
 
-## 🎯 Suporte
+## Suporte
 
 - **Issues**: [GitHub Issues](https://github.com/leandrorumobr/rumobr-theme/issues)
 - **Source**: [GitHub Repository](https://github.com/leandrorumobr/rumobr-theme)
 - **Email**: leandro.nunes@rumobr.com
 
-## 👤 Autor
+## Autor
 
 **Leandro Nunes**
 
 - GitHub: [@leandrorumobr](https://github.com/leandrorumobr)
 - Email: leandro.nunes@rumobr.com
 
-## 📄 Licença
+## Licença
 
 Este projeto está licenciado sob a licença MIT - veja o arquivo [LICENSE](LICENSE) para detalhes.
 
-## 🙏 Agradecimentos
+## Agradecimentos
 
 Este projeto utiliza componentes baseados em [shadcn/ui](https://ui.shadcn.com/) e [Reka UI](https://reka-ui.com/).
 
 ---
 
-**Desenvolvido com ❤️ pela equipe Rumo BR**
+**Desenvolvido com pela equipe Rumo BR**
