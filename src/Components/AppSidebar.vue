@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
-import { BookOpen, Folder, LayoutGrid } from 'lucide-vue-next';
 import NavFooter from '@/components/NavFooter.vue';
 import NavMain from '@/components/NavMain.vue';
 import NavUser from '@/components/NavUser.vue';
@@ -10,55 +9,53 @@ import {
     SidebarFooter,
     SidebarHeader,
     SidebarMenu,
-    SidebarMenuButton,
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
-import { type NavItem } from '@/types';
+import type { NavItem } from '@/types';
 import AppLogo from './AppLogo.vue';
-import { dashboard } from '@/routes';
 
-const mainNavItems: NavItem[] = [
+withDefaults(
+    defineProps<{
+        /** Itens do menu principal (aceita `children` para submenu). */
+        items?: NavItem[];
+        /** Itens do rodapé (links externos, ajuda). */
+        footerItems?: NavItem[];
+        /** Destino do clique na logo. */
+        homeHref?: string;
+    }>(),
     {
-        title: 'Dashboard',
-        href: dashboard(),
-        icon: LayoutGrid,
+        items: () => [],
+        footerItems: () => [],
+        homeHref: '/',
     },
-];
-
-const footerNavItems: NavItem[] = [
-    {
-        title: 'Github Repo',
-        href: 'https://github.com/laravel/vue-starter-kit',
-        icon: Folder,
-    },
-    {
-        title: 'Documentation',
-        href: 'https://laravel.com/docs/starter-kits#vue',
-        icon: BookOpen,
-    },
-];
+);
 </script>
 
 <template>
+    <!-- Menu grafite flutuante (Direção C+). Recolhido: só ícones. O estado é
+         lembrado pelo SidebarProvider (cookie sidebar_state). -->
     <Sidebar collapsible="icon" variant="inset">
-        <SidebarHeader>
+        <SidebarHeader class="gap-0 p-0">
             <SidebarMenu>
                 <SidebarMenuItem>
-                    <SidebarMenuButton size="lg" as-child>
-                        <Link :href="dashboard()">
+                    <Link
+                        :href="homeHref"
+                        class="flex items-center justify-center px-2 py-8 outline-none"
+                    >
+                        <slot name="logo">
                             <AppLogo />
-                        </Link>
-                    </SidebarMenuButton>
+                        </slot>
+                    </Link>
                 </SidebarMenuItem>
             </SidebarMenu>
         </SidebarHeader>
 
-        <SidebarContent>
-            <NavMain :items="mainNavItems" />
+        <SidebarContent class="[scrollbar-width:none] pb-[18px]">
+            <NavMain :items="items" />
         </SidebarContent>
 
         <SidebarFooter>
-            <NavFooter :items="footerNavItems" />
+            <NavFooter v-if="footerItems.length > 0" :items="footerItems" />
             <NavUser />
         </SidebarFooter>
     </Sidebar>

@@ -1,3 +1,5 @@
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
 @import 'tailwindcss';
 
 @import 'tw-animate-css';
@@ -7,15 +9,39 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Título de página (h1) do tema claro. */
+@utility titulo-pagina {
+    font-size: 28px;
+    font-weight: 650;
+    letter-spacing: -0.028em;
+    line-height: 1.15;
+    color: var(--foreground);
+
+    @media (max-width: 640px) {
+        font-size: 23px;
+    }
+}
+
 @theme inline {
     --font-sans:
-        Instrument Sans, ui-sans-serif, system-ui, sans-serif,
+        'Geist Variable', ui-sans-serif, system-ui, 'Segoe UI', sans-serif,
         'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
         'Noto Color Emoji';
+    --font-mono:
+        'Geist Mono Variable', ui-monospace, 'SFMono-Regular', Consolas,
+        monospace;
 
     --radius-lg: var(--radius);
     --radius-md: calc(var(--radius) - 2px);
     --radius-sm: calc(var(--radius) - 4px);
+    --radius-xl: calc(var(--radius) + 3px);
+    --radius-card: var(--radius-card);
+
+    --shadow-card: var(--sombra-card);
+    /* Card de vidro: `bg-card-vidro backdrop-blur-md`. Só cards de indicador
+       e de painel; tabela e formulário continuam sólidos. */
+    --color-card-vidro: var(--card-vidro);
+    --shadow-elevada: var(--sombra-elevada);
 
     --color-background: var(--background);
     --color-foreground: var(--foreground);
@@ -31,9 +57,6 @@
 
     --color-secondary: var(--secondary);
     --color-secondary-foreground: var(--secondary-foreground);
-
-    --color-terciary: var(--terciary);
-    --color-terciary-foreground: var(--terciary-foreground);
 
     --color-muted: var(--muted);
     --color-muted-foreground: var(--muted-foreground);
@@ -62,6 +85,87 @@
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-ring: var(--sidebar-ring);
+
+    /* Marca Rumo — gera bg-marca, text-marca, border-marca, bg-marca/10, ... */
+    --color-marca: var(--marca);
+    --color-marca-foreground: var(--marca-foreground);
+    --color-marca-cinza: var(--marca-cinza);
+    --color-marca-cinza-claro: var(--marca-cinza-claro);
+
+    --color-marca-hover: var(--marca-hover);
+    --color-marca-texto: var(--marca-texto);
+    --color-marca-suave: var(--marca-suave);
+    --color-marca-linha: var(--marca-linha);
+
+    /* Superfícies e texto da Direção C+ */
+    --color-moldura: var(--moldura);
+    --color-texto-suave: var(--texto-suave);
+    --color-linha: var(--linha);
+    --color-trilho: var(--trilho);
+    --color-grafite: var(--grafite);
+    --color-destaque: var(--destaque);
+    --color-destaque-texto: var(--destaque-texto);
+    --color-grafite-2: var(--grafite-2);
+    --color-grafite-texto: var(--grafite-texto);
+    --color-grafite-suave: var(--grafite-suave);
+
+    --color-sucesso: var(--sucesso);
+    --color-sucesso-texto: var(--sucesso-texto);
+    --color-sucesso-suave: var(--sucesso-suave);
+    --color-erro: var(--erro);
+    --color-erro-forte: var(--erro-forte);
+    --color-erro-texto: var(--erro-texto);
+    --color-erro-suave: var(--erro-suave);
+    --color-alerta: var(--alerta);
+    --color-alerta-texto: var(--alerta-texto);
+    --color-alerta-suave: var(--alerta-suave);
+
+    --color-chart-6: var(--chart-6);
+
+    /* Dicionário de cores por significado: a mesma informação tem a mesma
+       cor em qualquer tela. Verde e vermelho só para status. */
+    --color-cor-conforme: var(--cor-conforme);
+    --color-cor-ocorrencia: var(--cor-ocorrencia);
+    --color-cor-ocorrencia-forte: var(--cor-ocorrencia-forte);
+    --color-cor-pendente: var(--cor-pendente);
+    --color-cor-interno: var(--cor-interno);
+    --color-cor-exportacao: var(--cor-exportacao);
+    --color-cor-exportacao-texto: var(--cor-exportacao-texto);
+    --color-cor-exportacao-suave: var(--cor-exportacao-suave);
+    --color-cor-regime-normal: var(--cor-regime-normal);
+    --color-cor-lucro-presumido: var(--cor-lucro-presumido);
+    --color-cor-lucro-arbitrado: var(--cor-lucro-arbitrado);
+    --color-cor-simples-hibrido: var(--cor-simples-hibrido);
+    --color-cor-simples-normal: var(--cor-simples-normal);
+    --color-cor-mei: var(--cor-mei);
+    --color-cor-tac: var(--cor-tac);
+    --color-cor-sem-classificacao: var(--cor-sem-classificacao);
+    --color-cor-categoria-1: var(--cor-categoria-1);
+    --color-cor-categoria-1-texto: var(--cor-categoria-1-texto);
+    --color-cor-categoria-2: var(--cor-categoria-2);
+    --color-cor-categoria-2-texto: var(--cor-categoria-2-texto);
+    --color-cor-categoria-3: var(--cor-categoria-3);
+    --color-cor-categoria-3-texto: var(--cor-categoria-3-texto);
+    --color-cor-categoria-4: var(--cor-categoria-4);
+    --color-cor-categoria-4-texto: var(--cor-categoria-4-texto);
+    --color-cor-categoria-5: var(--cor-categoria-5);
+    --color-cor-categoria-5-texto: var(--cor-categoria-5-texto);
+    --color-cor-categoria-6: var(--cor-categoria-6);
+    --color-cor-categoria-6-texto: var(--cor-categoria-6-texto);
+
+    /* Escala gray redefinida em tons quentes da C+. Aponta para tokens para
+       que as ~1.900 classes gray-* das telas sigam o tema sem edição. */
+    --color-gray-50: var(--cinza-50);
+    --color-gray-100: var(--cinza-100);
+    --color-gray-200: var(--cinza-200);
+    --color-gray-300: var(--cinza-300);
+    --color-gray-400: var(--cinza-400);
+    --color-gray-500: var(--cinza-500);
+    --color-gray-600: var(--cinza-600);
+    --color-gray-700: var(--cinza-700);
+    --color-gray-800: var(--cinza-800);
+    --color-gray-900: var(--cinza-900);
+    --color-gray-950: var(--cinza-950);
 }
 
 /*
@@ -78,95 +182,335 @@
     ::before,
     ::backdrop,
     ::file-selector-button {
-        border-color: var(--color-secondary, currentColor);
-    }
-}
-
-@layer utilities {
-    body,
-    html {
-        --font-sans:
-            'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
-            'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
-            'Noto Color Emoji';
+        border-color: var(--color-gray-200, currentColor);
     }
 }
 
 :root {
-    --background: hsl(0 0% 100%);
-    --foreground: hsl(0 0% 3.9%);
-    --card: hsl(0 0% 100%);
-    --card-foreground: hsl(0 0% 3.9%);
-    --popover: hsl(0 0% 100%);
-    --popover-foreground: hsl(0 0% 3.9%);
-    --primary: hsl(31, 100%, 50%);
-    --primary-foreground: hsl(0 0% 100%);
-    --secondary: hsl(210, 1%, 44%);
-    --secondary-foreground: hsl(0 0% 100%);
-    --terciary: hsl(120, 3%, 93%);
-    --terciary-foreground: hsl(210, 1%, 44%);
-    --muted: hsl(0 0% 96.1%);
-    --muted-foreground: hsl(0 0% 45.1%);
-    --accent: hsl(0 0% 96.1%);
-    --accent-foreground: hsl(0 0% 9%);
-    --destructive: hsl(0 84.2% 60.2%);
-    --destructive-foreground: hsl(0 0% 98%);
-    --border: hsl(220, 1%, 44%);
-    --input: hsl(0 0% 89.8%);
-    --ring: hsl(0 0% 3.9%);
-    --chart-1: hsl(12 76% 61%);
-    --chart-2: hsl(173 58% 39%);
-    --chart-3: hsl(197 37% 24%);
-    --chart-4: hsl(43 74% 66%);
-    --chart-5: hsl(27 87% 67%);
-    --radius: 0.5rem;
-    --sidebar-background: hsl(0 0% 98%);
-    --sidebar-foreground: hsl(240 5.3% 26.1%);
-    --sidebar-primary: hsl(0 0% 10%);
-    --sidebar-primary-foreground: hsl(0 0% 98%);
-    --sidebar-accent: hsl(0 0% 94%);
-    --sidebar-accent-foreground: hsl(0 0% 30%);
-    --sidebar-border: hsl(0 0% 91%);
-    --sidebar-ring: hsl(217.2 91.2% 59.8%);
-    --sidebar: hsl(0 0% 98%);
+    /* ------------------------------------------------------------------
+       Marca Rumo — fonte única da verdade.
+       Nenhum .vue deve escrever #ff8200 (ou variações) direto: use os
+       utilitários `marca`, `marca-cinza` e `marca-cinza-claro`, ou os
+       tokens semânticos (primary, ring) que apontam para eles.
+       ------------------------------------------------------------------ */
+    --marca: #ff8200;
+    --marca-foreground: #ffffff;
+    --marca-cinza: #6f7072;
+    --marca-cinza-claro: #ecedec;
+
+    --marca-hover: #f07800;
+    --marca-texto: #b85500;
+    --marca-suave: #fff1e3;
+    --marca-linha: #ffd3a6;
+    /* Azul da logo oficial da ManifestaAí (IconeManifestaAi colorido). */
+    --manifestaai: #2580c3;
+
+    --moldura: #e9e8e4;
+    --texto-suave: #6b6b68;
+    --linha: #e8e7e3;
+    --trilho: #edece8;
+
+    --grafite: #1e1f21;
+    --grafite-2: #2a2b2e;
+    --grafite-texto: #f4f4f2;
+    --grafite-suave: #b5b6b9;
+    --grafite-linha: rgb(255 255 255 / 0.09);
+
+    /* Superfície de destaque sobre card (botão escuro, aba ativa, balão,
+       KPI destaque). No claro é o grafite; no escuro precisa clarear, senão
+       some contra o card. */
+    --destaque: var(--grafite);
+    --destaque-texto: var(--grafite-texto);
+
+    --sucesso: #1f9d55;
+    --sucesso-texto: #147a40;
+    --sucesso-suave: #e6f5ec;
+    --erro: #e04848;
+    --erro-forte: #9f1d1d;
+    --erro-texto: #b42525;
+    --erro-suave: #fdecec;
+    --alerta: #e8a000;
+    --alerta-texto: #855a00;
+    --alerta-suave: #fdf3dc;
+
+    /* Dicionário de cores por significado */
+    --cor-conforme: var(--sucesso);
+    --cor-ocorrencia: var(--erro);
+    --cor-ocorrencia-forte: var(--erro-forte);
+    --cor-pendente: var(--alerta);
+    --cor-interno: var(--marca);
+    --cor-exportacao: #2a9d8f;
+    --cor-exportacao-texto: #1d6f65;
+    --cor-exportacao-suave: #e3f4f1;
+    --cor-regime-normal: #3a6ea5;
+    --cor-lucro-presumido: #7ea8d6;
+    --cor-lucro-arbitrado: #234a78;
+    --cor-simples-hibrido: #8a6cc8;
+    --cor-simples-normal: #b7a2e6;
+    --cor-mei: #c95f9a;
+    --cor-tac: #2f3033;
+    --cor-sem-classificacao: #b9b8b4;
+    /* Categoria de produto: só grafite e cinza, sem cor de status. */
+    --cor-categoria-1: #2f3033;
+    --cor-categoria-1-texto: #ffffff;
+    --cor-categoria-2: #4a4b4e;
+    --cor-categoria-2-texto: #ffffff;
+    --cor-categoria-3: #6f7072;
+    --cor-categoria-3-texto: #ffffff;
+    --cor-categoria-4: #a3a4a6;
+    --cor-categoria-4-texto: #1a1a19;
+    --cor-categoria-5: #cfceca;
+    --cor-categoria-5-texto: #1a1a19;
+    --cor-categoria-6: #e3e2de;
+    --cor-categoria-6-texto: #1a1a19;
+
+    /* Escala de cinza quente (alimenta gray-*) */
+    --cinza-50: #f7f6f4;
+    --cinza-100: #f2f1ee;
+    --cinza-200: #e6e5e1;
+    --cinza-300: #dcdbd7;
+    --cinza-400: #a3a29e;
+    --cinza-500: #6b6b68;
+    --cinza-600: #575754;
+    --cinza-700: #3f3f3d;
+    --cinza-800: #2a2b2e;
+    --cinza-900: #1a1a19;
+    --cinza-950: #111214;
+
+    --radius-card: 18px;
+    /* O inset de 1px no topo é a "borda acesa": a luz do ambiente batendo
+       na aresta de cima do card. */
+    --sombra-card:
+        inset 0 1px 0 var(--card-realce), 0 1px 2px rgb(26 26 25 / 0.04),
+        0 8px 22px -10px rgb(26 26 25 / 0.1);
+    --sombra-elevada:
+        inset 0 1px 0 var(--card-realce), 0 2px 4px rgb(26 26 25 / 0.05),
+        0 22px 44px -18px rgb(26 26 25 / 0.28);
+
+    /* Ambiente da área principal: grade fina que some para baixo e luz
+       neutra vinda de cima. Sem cor de marca, para não competir com dado. */
+    --ambiente-grade: rgb(111 112 114 / 0.09);
+    --ambiente-luz: rgb(255 255 255 / 0.85);
+    --ambiente-sombra: rgb(26 26 25 / 0.06);
+    --card-realce: rgb(255 255 255 / 0.9);
+    /* Vidro: só nos cards de indicador e de painel. Tabela fica sólida. */
+    --card-vidro: rgb(255 255 255 / 0.74);
+
+    /* Auditoria de custos: série do uso e consumo pessoal e do crédito
+       potencial nos gráficos. */
+    --uso-consumo: #e8552b;
+    --credito-potencial: #fdba74;
+
+    /* Etiquetas por categoria (regime, categoria de produto): fundo claro
+       e texto escuro do mesmo tom. Usadas como valor inline (`var(...)`). */
+    --etiqueta-laranja-fundo: #ffedd5;
+    --etiqueta-laranja-texto: #c2410c;
+    --etiqueta-ambar-fundo: #fef3c7;
+    --etiqueta-ambar-texto: #a16207;
+    --etiqueta-rosa-fundo: #ffe4e6;
+    --etiqueta-rosa-texto: #be123c;
+    --etiqueta-vermelho-fundo: #fee2e2;
+    --etiqueta-vermelho-texto: #b91c1c;
+    --etiqueta-azul-fundo: #dbeafe;
+    --etiqueta-azul-texto: #1d4ed8;
+    --etiqueta-celeste-fundo: #e0f2fe;
+    --etiqueta-celeste-texto: #0369a1;
+    --etiqueta-verde-agua-fundo: #ccfbf1;
+    --etiqueta-verde-agua-texto: #0f766e;
+    --etiqueta-violeta-fundo: #ede9fe;
+    --etiqueta-violeta-texto: #6d28d9;
+    --etiqueta-roxo-fundo: #f3e8ff;
+    --etiqueta-roxo-texto: #7e22ce;
+    --etiqueta-cinza-fundo: #f1f5f9;
+    --etiqueta-cinza-texto: #475569;
+
+    /* Tabelas: distância da borda até o primeiro (e do último) caractere.
+       Entre colunas internas o espaço é o px-3 (12px) das células. */
+    --tabela-borda-lateral: 1.5rem;
+
+    /* Mesmo tom da moldura atrás do menu: a área principal e a moldura
+       formam um fundo só, e os cards brancos se destacam sobre ele. */
+    --background: var(--moldura);
+    --foreground: #1a1a19;
+    --card: #ffffff;
+    --card-foreground: #1a1a19;
+    --popover: #ffffff;
+    --popover-foreground: #1a1a19;
+    --primary: var(--marca);
+    --primary-foreground: var(--marca-foreground);
+    --secondary: #f2f1ee;
+    --secondary-foreground: #1a1a19;
+    --muted: #f2f1ee;
+    --muted-foreground: #575754;
+    --accent: #f2f1ee;
+    --accent-foreground: #1a1a19;
+    --destructive: var(--erro);
+    --destructive-foreground: #ffffff;
+    --border: #e6e5e1;
+    --input: #dcdbd7;
+    --ring: var(--marca);
+    --chart-1: var(--marca);
+    --chart-2: #3a6ea5;
+    --chart-3: #2a9d8f;
+    --chart-4: #8a6cc8;
+    --chart-5: #e3a628;
+    --chart-6: #b4b5b2;
+    --serie-escura: #2f3033;
+    --serie-neutra: #cfceca;
+    --chart-grade: #ebeae6;
+    --chart-eixo: #6b6b68;
+    --radius: 10px;
+    --sidebar-background: var(--grafite);
+    --sidebar-foreground: var(--grafite-texto);
+    --sidebar-primary: var(--marca);
+    --sidebar-primary-foreground: var(--grafite-texto);
+    --sidebar-accent: rgb(255 255 255 / 0.06);
+    --sidebar-accent-foreground: var(--grafite-texto);
+    --sidebar-border: var(--grafite-linha);
+    --sidebar-ring: var(--marca);
+    --sidebar: var(--grafite);
 }
 
 .dark {
-    --background: hsl(0 0% 3.9%);
-    --foreground: hsl(0 0% 98%);
-    --card: hsl(0 0% 3.9%);
-    --card-foreground: hsl(0 0% 98%);
-    --popover: hsl(0 0% 3.9%);
-    --popover-foreground: hsl(0 0% 98%);
-    --primary: hsl(0 0% 98%);
-    --primary-foreground: hsl(0 0% 9%);
-    --secondary: hsl(0 0% 14.9%);
-    --secondary-foreground: hsl(0 0% 98%);
-    --terciary: hsl(120, 3%, 93%);
-    --terciary-foreground: hsl(210, 1%, 44%);
-    --muted: hsl(0 0% 16.08%);
-    --muted-foreground: hsl(0 0% 63.9%);
-    --accent: hsl(0 0% 14.9%);
-    --accent-foreground: hsl(0 0% 98%);
-    --destructive: hsl(0 84% 60%);
-    --destructive-foreground: hsl(0 0% 98%);
-    --border: hsl(0 0% 14.9%);
-    --input: hsl(0 0% 14.9%);
-    --ring: hsl(0 0% 83.1%);
-    --chart-1: hsl(220 70% 50%);
-    --chart-2: hsl(160 60% 45%);
-    --chart-3: hsl(30 80% 55%);
-    --chart-4: hsl(280 65% 60%);
-    --chart-5: hsl(340 75% 55%);
-    --sidebar-background: hsl(0 0% 7%);
-    --sidebar-foreground: hsl(0 0% 95.9%);
-    --sidebar-primary: hsl(360, 100%, 100%);
-    --sidebar-primary-foreground: hsl(0 0% 100%);
-    --sidebar-accent: hsl(0 0% 15.9%);
-    --sidebar-accent-foreground: hsl(240 4.8% 95.9%);
-    --sidebar-border: hsl(0 0% 15.9%);
-    --sidebar-ring: hsl(217.2 91.2% 59.8%);
-    --sidebar: hsl(240 5.9% 10%);
+    /* Escuro da Direção C+: superfícies grafite quentes (não preto puro),
+       marca igual, status e regimes clareados para manter contraste AA.
+       Mesma regra do claro: verde e vermelho só para status. */
+    color-scheme: dark;
+
+    --marca-hover: #ff9326;
+    --marca-texto: #ffa64d;
+    --marca-suave: rgb(255 130 0 / 0.14);
+    --marca-linha: rgb(255 130 0 / 0.38);
+    --marca-cinza: #9a9995;
+    --marca-cinza-claro: #2e2e2c;
+
+    --moldura: #0c0c0b;
+    --texto-suave: #8f8e8a;
+    --linha: #272725;
+    --trilho: #2a2a28;
+
+    --grafite: #1a1a19;
+    --grafite-2: #262624;
+    --grafite-texto: #f4f4f2;
+    --grafite-suave: #a9a8a4;
+    --grafite-linha: rgb(255 255 255 / 0.08);
+    --destaque: #3a3a37;
+    --destaque-texto: #f4f4f2;
+
+    --sucesso: #34c172;
+    --sucesso-texto: #6fd89d;
+    --sucesso-suave: rgb(52 193 114 / 0.15);
+    --erro: #f06262;
+    --erro-forte: #ff9b9b;
+    --erro-texto: #ff8f8f;
+    --erro-suave: rgb(240 98 98 / 0.15);
+    --alerta: #f2b01e;
+    --alerta-texto: #f6c65c;
+    --alerta-suave: rgb(242 176 30 / 0.15);
+
+    --cor-exportacao: #3bb3a4;
+    --cor-exportacao-texto: #72d3c6;
+    --cor-exportacao-suave: rgb(59 179 164 / 0.16);
+    --cor-regime-normal: #5f93cc;
+    --cor-lucro-presumido: #94b8e2;
+    --cor-lucro-arbitrado: #3f72ad;
+    --cor-simples-hibrido: #a48be0;
+    --cor-simples-normal: #c9b8f0;
+    --cor-mei: #e07fb5;
+    --cor-tac: #d6d5d0;
+    --cor-sem-classificacao: #6b6a66;
+    /* Categoria de produto: só grafite e cinza, sem cor de status. */
+    --cor-categoria-1: #d6d5d0;
+    --cor-categoria-1-texto: #1a1a19;
+    --cor-categoria-2: #b8b7b2;
+    --cor-categoria-2-texto: #1a1a19;
+    --cor-categoria-3: #9a9994;
+    --cor-categoria-3-texto: #1a1a19;
+    --cor-categoria-4: #6b6a66;
+    --cor-categoria-4-texto: #ffffff;
+    --cor-categoria-5: #4a4a47;
+    --cor-categoria-5-texto: #ecebe8;
+    --cor-categoria-6: #363633;
+    --cor-categoria-6-texto: #ecebe8;
+
+    --cinza-50: #1c1c1b;
+    --cinza-100: #242423;
+    --cinza-200: #2e2e2c;
+    --cinza-300: #3a3a38;
+    --cinza-400: #6b6a66;
+    --cinza-500: #9a9995;
+    --cinza-600: #b3b2ae;
+    --cinza-700: #cfcecb;
+    --cinza-800: #e2e1dd;
+    --cinza-900: #ecebe8;
+    --cinza-950: #f7f6f4;
+
+    --sombra-card:
+        inset 0 1px 0 var(--card-realce), 0 1px 2px rgb(0 0 0 / 0.4),
+        0 8px 22px -12px rgb(0 0 0 / 0.6);
+    --sombra-elevada:
+        inset 0 1px 0 var(--card-realce), 0 2px 4px rgb(0 0 0 / 0.4),
+        0 22px 44px -18px rgb(0 0 0 / 0.75);
+
+    --ambiente-grade: rgb(255 255 255 / 0.035);
+    --ambiente-luz: rgb(255 255 255 / 0.07);
+    --ambiente-sombra: rgb(0 0 0 / 0.45);
+    --card-realce: rgb(255 255 255 / 0.1);
+    --card-vidro: rgb(28 28 27 / 0.62);
+
+    --uso-consumo: #f07a52;
+    --credito-potencial: #f8c48e;
+
+    --etiqueta-laranja-fundo: rgb(255 130 0 / 0.16);
+    --etiqueta-laranja-texto: #ffa64d;
+    --etiqueta-ambar-fundo: rgb(242 176 30 / 0.16);
+    --etiqueta-ambar-texto: #f6c65c;
+    --etiqueta-rosa-fundo: rgb(244 114 182 / 0.16);
+    --etiqueta-rosa-texto: #f9a8d4;
+    --etiqueta-vermelho-fundo: rgb(240 98 98 / 0.16);
+    --etiqueta-vermelho-texto: #ff8f8f;
+    --etiqueta-azul-fundo: rgb(95 147 204 / 0.18);
+    --etiqueta-azul-texto: #9cc0ea;
+    --etiqueta-celeste-fundo: rgb(56 189 248 / 0.16);
+    --etiqueta-celeste-texto: #7dd3fc;
+    --etiqueta-verde-agua-fundo: rgb(59 179 164 / 0.16);
+    --etiqueta-verde-agua-texto: #72d3c6;
+    --etiqueta-violeta-fundo: rgb(164 139 224 / 0.18);
+    --etiqueta-violeta-texto: #c9b8f0;
+    --etiqueta-roxo-fundo: rgb(192 132 252 / 0.16);
+    --etiqueta-roxo-texto: #d8b4fe;
+    --etiqueta-cinza-fundo: #2a2a28;
+    --etiqueta-cinza-texto: #cfcecb;
+
+    --background: var(--moldura);
+    --foreground: #ecebe8;
+    --card: #1c1c1b;
+    --card-foreground: #ecebe8;
+    --popover: #1f1f1e;
+    --popover-foreground: #ecebe8;
+    --primary: var(--marca);
+    --primary-foreground: var(--marca-foreground);
+    --secondary: #262624;
+    --secondary-foreground: #ecebe8;
+    --muted: #242423;
+    --muted-foreground: #a9a8a4;
+    --accent: #262624;
+    --accent-foreground: #ecebe8;
+    --destructive: var(--erro);
+    --destructive-foreground: #ffffff;
+    --border: #2e2e2c;
+    --input: #3a3a38;
+    --ring: var(--marca);
+    --chart-1: var(--marca);
+    --chart-2: #5f93cc;
+    --chart-3: #3bb3a4;
+    --chart-4: #a48be0;
+    --chart-5: #f2b01e;
+    --chart-6: #6b6a66;
+    --serie-escura: #d6d5d0;
+    --serie-neutra: #4a4a47;
+    --chart-grade: #2a2a28;
+    --chart-eixo: #9a9995;
 }
 
 @layer base {
@@ -175,5 +519,133 @@
     }
     body {
         @apply bg-background text-foreground;
+    }
+    ::selection {
+        background: var(--marca-linha);
+    }
+}
+
+/* Checkbox nativo com o mesmo visual do ui/checkbox: arredondado, laranja
+   marcado e "check" branco. O ui/checkbox (reka-ui) não é input, então não
+   é afetado. */
+@layer base {
+    input[type='checkbox'] {
+        appearance: none;
+        display: inline-grid;
+        place-content: center;
+        flex-shrink: 0;
+        width: 18px;
+        height: 18px;
+        border: 1px solid var(--input);
+        border-radius: 6px;
+        background-color: var(--card);
+        cursor: pointer;
+        transition:
+            background-color 0.15s,
+            border-color 0.15s;
+    }
+    input[type='checkbox']:checked,
+    input[type='checkbox']:indeterminate {
+        border-color: var(--marca);
+        background-color: var(--marca);
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: 12px;
+    }
+    input[type='checkbox']:checked {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+    }
+    input[type='checkbox']:indeterminate {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E");
+    }
+    input[type='checkbox']:focus-visible {
+        outline: 2px solid var(--ring);
+        outline-offset: 2px;
+    }
+    input[type='checkbox']:disabled {
+        cursor: not-allowed;
+        opacity: 0.5;
+    }
+}
+
+/* Ambiente da área principal (AppSidebarLayout). Camada decorativa atrás do
+   conteúdo: o pai tem `isolate`, então o -z-10 fica entre o fundo do pai e
+   o conteúdo. A animação mexe só em transform (roda na GPU, sem repintar):
+   a grade desce um período inteiro (32px) e recomeça sem salto. */
+.fundo-ambiente {
+    position: absolute;
+    inset: 0;
+    z-index: -10;
+    overflow: hidden;
+    pointer-events: none;
+    border-radius: inherit;
+}
+.fundo-ambiente::before {
+    content: '';
+    position: absolute;
+    inset: -32px 0 0;
+    background-image:
+        linear-gradient(var(--ambiente-grade) 1px, transparent 1px),
+        linear-gradient(90deg, var(--ambiente-grade) 1px, transparent 1px);
+    background-size: 32px 32px;
+    mask-image: radial-gradient(
+        ellipse 110% 900px at 50% 0%,
+        #000 20%,
+        transparent 90%
+    );
+    animation: ambiente-grade 9s linear infinite;
+}
+.fundo-ambiente::after {
+    content: '';
+    position: absolute;
+    inset: 0 -15% 0 -15%;
+    background:
+        radial-gradient(
+            50% 600px at 35% -120px,
+            var(--ambiente-luz),
+            transparent 70%
+        ),
+        linear-gradient(180deg, transparent 400px, var(--ambiente-sombra));
+    animation: ambiente-luz 24s ease-in-out infinite alternate;
+}
+@keyframes ambiente-grade {
+    to {
+        transform: translateY(32px);
+    }
+}
+@keyframes ambiente-luz {
+    to {
+        transform: translateX(10%);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .fundo-ambiente::before,
+    .fundo-ambiente::after {
+        animation: none;
+    }
+}
+
+#nprogress .bar {
+    height: 3.5px !important;
+    background: var(--marca) !important;
+}
+
+/* Coluna fixa à direita (coluna de ações): continua visível quando a grade
+   rola na horizontal. Ativada pela prop `fixa` de TableHead/TableCell (ou
+   `fixa: true` no cabeçalho do GenericTable). O fundo é opaco para o conteúdo
+   não aparecer por baixo; no hover da linha acompanha o tom da linha. Sem
+   borda à esquerda, e com a largura do próprio conteúdo (`width: 1%`): a
+   sobra da grade fica com as outras colunas, como nas telas sem coluna fixa. */
+@layer components {
+    [data-coluna-fixa] {
+        position: sticky;
+        right: 0;
+        z-index: 1;
+        width: 1%;
+        white-space: nowrap;
+        background-color: var(--card);
+    }
+    tbody tr:hover > [data-coluna-fixa] {
+        background-color: color-mix(in oklab, var(--muted) 60%, var(--card));
     }
 }

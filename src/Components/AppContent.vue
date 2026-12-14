@@ -1,18 +1,28 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { SidebarInset } from '@/components/ui/sidebar';
+import type { AppShellVariant } from '@/types';
 
 type Props = {
-    variant?: 'header' | 'sidebar';
+    variant?: AppShellVariant;
     class?: string;
 };
 
-const props = defineProps<Props>();
+const props = withDefaults(defineProps<Props>(), {
+    variant: 'sidebar',
+});
 const className = computed(() => props.class);
 </script>
 
 <template>
-    <SidebarInset v-if="props.variant === 'sidebar'" :class="className">
+    <!-- min-w-0: sem ele, o conteúdo ao lado do menu não encolhe abaixo da
+         largura mínima do que tem dentro (tabela larga, texto sem quebra) e a
+         página inteira estoura a tela em notebook, em vez de a tabela rolar
+         dentro do próprio quadro (overflow-x-auto). -->
+    <SidebarInset
+        v-if="props.variant === 'sidebar'"
+        :class="['min-w-0', className]"
+    >
         <slot />
     </SidebarInset>
     <main

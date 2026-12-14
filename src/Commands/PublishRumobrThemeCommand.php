@@ -27,6 +27,12 @@ class PublishRumobrThemeCommand extends Command
 
         $this->call('vendor:publish', [
             '--provider' => 'Nunes\\RumobrTheme\\RumobrThemeServiceProvider',
+            '--tag' => 'rumobr-theme-utils',
+            '--force' => $force,
+        ]);
+
+        $this->call('vendor:publish', [
+            '--provider' => 'Nunes\\RumobrTheme\\RumobrThemeServiceProvider',
             '--tag' => 'rumobr-theme-css',
             '--force' => $force,
         ]);
@@ -36,6 +42,7 @@ class PublishRumobrThemeCommand extends Command
         $this->info('Arquivos publicados em:');
         $this->line('  - resources/js/components/');
         $this->line('  - resources/js/pages/');
+        $this->line('  - resources/js/Utils/');
         $this->line('  - resources/css/');
     }
 }

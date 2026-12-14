@@ -22,6 +22,10 @@ class RumobrThemeServiceProvider extends ServiceProvider
             __DIR__.'/Pages' => resource_path('js/pages'),
         ], 'rumobr-theme-pages');
 
+        $this->publishes([
+            __DIR__.'/Utils' => resource_path('js/Utils'),
+        ], 'rumobr-theme-utils');
+
         // Publicar CSS
         $this->publishes([
             __DIR__.'/Assets/css' => resource_path('css'),

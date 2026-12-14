@@ -1,6 +1,7 @@
 <script setup lang="ts">
+import { AlertCircle } from 'lucide-vue-next';
 import { computed } from 'vue';
-import AlertGeral from '@/components/AlertGeral.vue';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 type Props = {
     errors: string[];
@@ -15,11 +16,15 @@ const uniqueErrors = computed(() => Array.from(new Set(props.errors)));
 </script>
 
 <template>
-    <AlertGeral variant="destructive" :title="title">
-        <ul class="list-inside list-disc text-sm">
-            <li v-for="(error, index) in uniqueErrors" :key="index">
-                {{ error }}
-            </li>
-        </ul>
-    </AlertGeral>
+    <Alert variant="destructive">
+        <AlertCircle class="size-4" />
+        <AlertTitle>{{ title }}</AlertTitle>
+        <AlertDescription>
+            <ul class="list-inside list-disc text-sm">
+                <li v-for="(error, index) in uniqueErrors" :key="index">
+                    {{ error }}
+                </li>
+            </ul>
+        </AlertDescription>
+    </Alert>
 </template>

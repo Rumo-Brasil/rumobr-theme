@@ -7,8 +7,10 @@ Componentes Vue 3 e CSS para projetos Laravel - Tema Rumo BR. Uma biblioteca com
 ## 📋 Requisitos
 
 - PHP 8.1 ou superior
-- Laravel 10.0 ou superior (suporta Laravel 11 e 12)
-- Vue 3.3 ou superior
+- Laravel 10.0 ou superior (suporta Laravel 11, 12 e 13)
+- Vue 3.5.47 ou superior
+- Inertia.js 3 (`@inertiajs/vue3` ^3.11 e `inertiajs/inertia-laravel` ^3.8)
+- Tailwind CSS 4.3 ou superior
 - Node.js e NPM (para build dos assets)
 
 ## 🚀 Instalação
@@ -28,7 +30,8 @@ php artisan rumobr-theme:publish
 Este comando publica:
 - Componentes Vue em `resources/js/components/`
 - Páginas de exemplo em `resources/js/pages/`
-- CSS em `resources/css/`
+- Utilitários em `resources/js/Utils/`
+- CSS em `resources/css/` (padrão visual Direção C+, fonte Geist)
 
 Para sobrescrever arquivos existentes, use a flag `--force`:
 
@@ -36,7 +39,15 @@ Para sobrescrever arquivos existentes, use a flag `--force`:
 php artisan rumobr-theme:publish --force
 ```
 
-### 3. Compilar Assets
+### 3. Instalar dependências npm
+
+```bash
+npm install @inertiajs/vue3@^3.11 @fontsource-variable/geist @fontsource-variable/geist-mono tw-animate-css reka-ui lucide-vue-next class-variance-authority clsx tailwind-merge vue-input-otp v-calendar @vueuse/core
+```
+
+O app consumidor também precisa ter `@/lib/utils` (`cn`, `toUrl`), `@/types` (`User`, `NavItem` com `children` opcional, `BreadcrumbItem`, `AppShellVariant`), os composables `useCurrentUrl` (com `isCurrentUrl` e `isCurrentOrParentUrl`), `useInitials`, `useAppearance` e `useTwoFactorAuth`, e as rotas Wayfinder usadas por `UserMenuContent`, `DeleteUser` e `TwoFactorSetupModal`.
+
+### 4. Compilar Assets
 
 ```bash
 npm run build

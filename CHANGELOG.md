@@ -5,6 +5,25 @@ Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/),
 e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [2.0.0] - 14/12/2026
+
+### Added
+- Suporte para Laravel 13.0
+- Padrão visual Direção C+ (tokens de marca, superfícies, status, dicionário `cor-*`, escala `gray-*`, tema escuro e fonte Geist), alinhado ao projeto reformatributaria
+- Novos componentes `ui`: command, native-select, popover, radio-group, select, switch, table (com `TableEmpty`), tabs, textarea, inputs formatados (moeda, percentual, decimal, data, competência, dígitos) e itens extras de dropdown-menu e toggle-group
+- Novas páginas de referência `padrao/Selecoes.vue` e `padrao/Tabelas.vue`
+- Publicação de `src/Utils` em `resources/js/Utils` (tag `rumobr-theme-utils`)
+
+### Changed
+- Todos os componentes `ui` e os componentes de topo genéricos sincronizados com a versão atual do reformatributaria
+- `AppSidebar` agora recebe `items`, `footerItems` e `homeHref` e o slot `logo`
+- `NavMain` com suporte a submenus (`children`)
+- `app.css` substituído pelo novo padrão; páginas `padrao/*` atualizadas
+- Requisitos: Vue 3.5.47, Inertia 3 (`@inertiajs/vue3` 3.11), Tailwind 4.3
+
+### Removed
+- Token `terciary` e fonte Instrument Sans (substituídos pelo novo padrão)
+
 ## [1.1.0] - 2026-02-20
 
 ### Added
